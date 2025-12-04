@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon panier | VapeShop{% endblock %}
+
+{% block body %}
+    <div class="card-glass p-4">
+        <h2 class="mb-3">Mon panier</h2>
+
+        {% if not panier or panier.lignes is empty %}
+            <p class="text-muted">Votre panier est vide.</p>
+            <a href="{{ path('front_produit_index') }}" class="btn btn-gradient mt-2">
+                Continuer mes achats
+            </a>
+        {% else %}
+            <div class="table-responsive mb-3">
+                <table class="table table-dark table-striped align-middle mb-0">
+                    <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Prix unitaire</th>
+                        <th>Quantité</th>
+                        <th>Total ligne</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for ligne in panier.lignes %}
+                        <tr>
+                            <td>{{ ligne.produit.nom }}</td>
+                            <td>{{ ligne.prixUnitaire|number_format(2, ',', ' ') }} €</td>
+                            <td>{{ ligne.quantite }}</td>
+                            <td>{{ ligne.totalLigne|number_format(2, ',', ' ') }} €</td>
+                            <td class="text-end">
+                                <form method="post"
+                                      action="{{ path('panier_remove', {id: ligne.id}) }}"
+                                      onsubmit="return confirm('Supprimer cette ligne ?');">
+                                    <input type="hidden"
+                                           name="_token"
+                                           value="{{ csrf_token('delete_ligne_' ~ ligne.id) }}">
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        Supprimer
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <a href="{{ path('front_produit_index') }}" class="btn btn-outline-light">
+                        ⬅ Continuer mes achats
+                    </a>
+                </div>
+                <div class="text-end">
+                    <p class="mb-1 fw-semibold">Total panier :</p>
+                    <p class="fs-4 fw-bold text-info">
+                        {{ panier.total|number_format(2, ',', ' ') }} €
+                    </p>
+
+                    <form method="post" action="{{ path('panier_clear') }}" class="d-inline"
+                          onsubmit="return confirm('Vider le panier ?');">
+                        <button class="btn btn-outline-danger btn-sm">
+                            Vider le panier
+                        </button>
+                    </form>
+
+                    {# Plus tard : bouton Commander -> Binôme Commande #}
+                    <button class="btn btn-gradient ms-2" disabled>
+                        Commander (à implémenter)
+                    </button>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
