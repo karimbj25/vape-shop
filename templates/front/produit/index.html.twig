@@ -1,0 +1,79 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Boutique | VapeShop{% endblock %}
+
+{% block body %}
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card-glass p-3 h-100">
+            <h5 class="mb-3">Filtres</h5>
+            <form method="get">
+                <div class="mb-3">
+                    <label class="form-label">Recherche</label>
+                    <input type="text" name="q" value="{{ search }}" class="form-control"
+                           placeholder="Nom ou description">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Catégorie</label>
+                    <select name="categorie" class="form-select">
+                        <option value="">Toutes</option>
+                        {% for cat in categories %}
+                        <option value="{{ cat.id }}"
+                                {{ app.request.get('categorie') == cat.id ? 'selected' : '' }}>
+                        {{ cat.nom }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button class="btn btn-gradient w-100 mt-2">Filtrer</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-9">
+        <h2 class="mb-3">Boutique</h2>
+        <p class="text-muted mb-4">Découvrez nos liquides, vapes et accessoires.</p>
+
+        <div class="row g-4">
+            {% for produit in produits %}
+            <div class="col-md-4">
+                <div class="card-glass p-3 h-100 d-flex flex-column">
+                    <div class="mb-3 text-center">
+                        {% if produit.image %}
+                        <img src="{{ asset('uploads/produits/' ~ produit.image) }}"
+                             alt="{{ produit.nom }}" class="img-fluid rounded">
+                        {% else %}
+                        <div class="bg-dark rounded py-5 text-center text-muted small">
+                            Image bientôt disponible
+                        </div>
+                        {% endif %}
+                    </div>
+                    <h5 class="mb-1">{{ produit.nom }}</h5>
+                    <p class="text-muted small mb-1">
+                        {{ produit.categorie.nom }}
+                    </p>
+                    <p class="text-info fw-bold mb-1">{{ produit.prix }} TND</p>
+                    {% if produit.nicotine %}
+                    <span class="badge bg-secondary mb-2">Nicotine {{ produit.nicotine }}</span>
+                    {% endif %}
+
+                    <div class="mt-auto d-flex justify-content-between">
+                        <a href="{{ path('front_produit_show', {id: produit.id}) }}"
+                           class="btn btn-sm btn-outline-light">
+                            Détails
+                        </a>
+                        <a href="#" class="btn btn-sm btn-gradient disabled">
+                            🛒 Ajouter (à connecter plus tard)
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <p class="text-muted">Aucun produit trouvé.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

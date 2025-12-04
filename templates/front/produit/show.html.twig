@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ produit.nom }} | VapeShop{% endblock %}
+
+{% block body %}
+<div class="row">
+    <div class="col-md-5 mb-3">
+        <div class="card-glass p-3">
+            {% if produit.image %}
+            <img src="{{ asset('uploads/produits/' ~ produit.image) }}"
+                 alt="{{ produit.nom }}" class="img-fluid rounded">
+            {% else %}
+            <div class="bg-dark rounded py-5 text-center text-muted small">
+                Image bientôt disponible
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card-glass p-4 h-100">
+            <h2 class="mb-2">{{ produit.nom }}</h2>
+            <p class="text-muted mb-1">
+                Catégorie : {{ produit.categorie.nom }}
+            </p>
+
+            <p class="h4 text-info fw-bold my-3">{{ produit.prix }} TND</p>
+
+            {% if produit.nicotine %}
+            <p><span class="badge bg-secondary">Nicotine {{ produit.nicotine }}</span></p>
+            {% endif %}
+
+            <p class="mb-3">{{ produit.description }}</p>
+
+            <p class="mb-3">
+                Stock :
+                {% if produit.stock > 0 %}
+                <span class="text-success fw-semibold">Disponible ({{ produit.stock }} pièces)</span>
+                {% else %}
+                <span class="text-danger fw-semibold">Rupture de stock</span>
+                {% endif %}
+            </p>
+
+            <a href="#" class="btn btn-gradient btn-lg disabled">
+                🛒 Ajouter au panier (à implémenter)
+            </a>
+
+            <a href="{{ path('front_produit_index') }}" class="btn btn-outline-light ms-2">
+                ⬅ Retour boutique
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+934e73,127.0.0.1,GET,http://127.0.0.1:8000/boutique,1764717141,,200,request
+511939,127.0.0.1,GET,http://127.0.0.1:8000/boutique,1764717157,,200,request
+6d4448,127.0.0.1,GET,http://127.0.0.1:8000/,1764717168,,404,request
+71375e,127.0.0.1,GET,http://127.0.0.1:8000/produit/1,1764717453,bea809,404,request
+bea809,127.0.0.1,GET,http://127.0.0.1:8000/produit/1,1764717453,,404,request
+73c64d,127.0.0.1,GET,http://127.0.0.1:8000/admin/produit/new,1764717488,b0b879,401,request
+b0b879,127.0.0.1,GET,http://127.0.0.1:8000/admin/produit/new,1764717488,,401,request
+65894c,127.0.0.1,GET,http://127.0.0.1:8000/admin/produit,1764717570,,301,request
+9c0d9f,127.0.0.1,GET,http://127.0.0.1:8000/admin/produit/,1764717571,,200,request
+720814,127.0.0.1,GET,http://127.0.0.1:8000/admin/produit/new,1764717828,248d56,401,request
+248d56,127.0.0.1,GET,http://127.0.0.1:8000/admin/produit/new,1764717828,,401,request
+0e92de,127.0.0.1,GET,http://127.0.0.1:8000/boutique,1764717852,,200,request
+611daa,127.0.0.1,GET,http://127.0.0.1:8000/boutique,1764718518,,200,request
+8d9a8f,127.0.0.1,GET,http://127.0.0.1:8000/boutique,1764720423,,200,request
