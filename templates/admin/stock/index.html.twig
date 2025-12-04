@@ -1,0 +1,114 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stock | Admin{% endblock %}
+
+{% block body %}
+    <div class="row">
+        <div class="col-md-8 mb-3">
+            <div class="card-glass p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="mb-0">Suivi du stock</h2>
+                    <a href="{{ path('admin_stock_new') }}" class="btn btn-gradient">
+                        + Nouvelle ligne de stock
+                    </a>
+                </div>
+
+                {% if stocks is empty %}
+                    <p class="text-muted">Aucune ligne de stock pour le moment.</p>
+                {% else %}
+                    <div class="table-responsive">
+                        <table class="table table-dark table-striped align-middle mb-0">
+                            <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Référence</th>
+                                <th>Produit</th>
+                                <th>Quantité</th>
+                                <th>Seuil</th>
+                                <th>Entrepôt</th>
+                                <th>MAJ</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for s in stocks %}
+                                <tr>
+                                    <td>{{ s.id }}</td>
+                                    <td>{{ s.reference }}</td>
+                                    <td>{{ s.nomProduit }}</td>
+                                    <td>
+                                        {% if s.seuilAlerte is not null and s.quantite <= s.seuilAlerte %}
+                                            <span class="text-danger fw-bold">{{ s.quantite }}</span>
+                                        {% else %}
+                                            {{ s.quantite }}
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ s.seuilAlerte ?? '-' }}</td>
+                                    <td>{{ s.entrepot ?? '-' }}</td>
+                                    <td>{{ s.updatedAt|date('d/m/Y H:i') }}</td>
+                                    <td class="text-end">
+                                        <a href="{{ path('admin_stock_edit', {id: s.id}) }}"
+                                           class="btn btn-sm btn-outline-light">
+                                            Modifier
+                                        </a>
+                                        <form method="post"
+                                              action="{{ path('admin_stock_delete', {id: s.id}) }}"
+                                              class="d-inline"
+                                              onsubmit="return confirm('Supprimer cette ligne de stock ?');">
+                                            <input type="hidden" name="_token"
+                                                   value="{{ csrf_token('delete_stock_' ~ s.id) }}">
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                Supprimer
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            {% if stockForm %}
+                <div class="card-glass p-4">
+                    <h3 class="mb-3">Éditer / créer une ligne</h3>
+                    {{ form_start(stockForm) }}
+                    <div class="mb-3">
+                        {{ form_label(stockForm.reference) }}
+                        {{ form_widget(stockForm.reference, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(stockForm.reference) }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form_label(stockForm.nomProduit) }}
+                        {{ form_widget(stockForm.nomProduit, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(stockForm.nomProduit) }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form_label(stockForm.quantite) }}
+                        {{ form_widget(stockForm.quantite, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(stockForm.quantite) }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form_label(stockForm.seuilAlerte) }}
+                        {{ form_widget(stockForm.seuilAlerte, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(stockForm.seuilAlerte) }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form_label(stockForm.entrepot) }}
+                        {{ form_widget(stockForm.entrepot, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(stockForm.entrepot) }}
+                    </div>
+
+                    <button class="btn btn-gradient w-100 mt-2">
+                        Enregistrer
+                    </button>
+                    {{ form_end(stockForm) }}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+

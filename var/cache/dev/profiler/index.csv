@@ -1,0 +1,9 @@
+3f5244,127.0.0.1,GET,http://127.0.0.1:8000/,1764917370,,404,request
+f01045,127.0.0.1,GET,http://127.0.0.1:8000/admin/marque,1764917469,,301,request
+2aee31,127.0.0.1,GET,http://127.0.0.1:8000/admin/marque/,1764917477,99c663,500,request
+99c663,127.0.0.1,GET,http://127.0.0.1:8000/admin/marque/,1764917477,,500,request
+e22bca,127.0.0.1,GET,http://127.0.0.1:8000/admin/marque/,1764917786,,200,request
+5c2727,127.0.0.1,GET,http://127.0.0.1:8000/admin/marque/new,1764917791,,200,request
+2882fd,127.0.0.1,GET,http://127.0.0.1:8000/admin/marque/,1764917897,,200,request
+b665a0,127.0.0.1,GET,http://127.0.0.1:8000/admin/marque/new,1764917903,,200,request
+78b25a,127.0.0.1,GET,http://127.0.0.1:8000/admin/stock/new,1764917923,,200,request

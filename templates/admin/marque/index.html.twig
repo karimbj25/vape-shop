@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Marques | Admin{% endblock %}
+
+{% block body %}
+    <div class="card-glass p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="mb-0">Gestion des marques</h2>
+            <a href="{{ path('admin_marque_new') }}" class="btn btn-gradient">
+                + Ajouter une marque
+            </a>
+        </div>
+
+        {% if marques is empty %}
+            <p class="text-muted">Aucune marque enregistrée pour le moment.</p>
+        {% else %}
+            <div class="table-responsive">
+                <table class="table table-dark table-striped align-middle mb-0">
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nom</th>
+                        <th>Pays</th>
+                        <th>Site web</th>
+                        <th>Active</th>
+                        <th>Créée le</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for marque in marques %}
+                        <tr>
+                            <td>{{ marque.id }}</td>
+                            <td>{{ marque.nom }}</td>
+                            <td>{{ marque.paysOrigine ?: '-' }}</td>
+                            <td>
+                                {% if marque.siteWeb %}
+                                    <a href="{{ marque.siteWeb }}" target="_blank" class="text-info">
+                                        {{ marque.siteWeb }}
+                                    </a>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if marque.active %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ marque.createdAt|date('d/m/Y H:i') }}</td>
+                            <td class="text-end">
+                                <a href="{{ path('admin_marque_edit', {id: marque.id}) }}"
+                                   class="btn btn-sm btn-outline-light">
+                                    Modifier
+                                </a>
+                                <form method="post"
+                                      action="{{ path('admin_marque_delete', {id: marque.id}) }}"
+                                      class="d-inline"
+                                      onsubmit="return confirm('Supprimer cette marque ?');">
+                                    <input type="hidden" name="_token"
+                                           value="{{ csrf_token('delete_marque_' ~ marque.id) }}">
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        Supprimer
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
