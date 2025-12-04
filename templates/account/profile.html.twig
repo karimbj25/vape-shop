@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte | VapeShop{% endblock %}
+
+{% block body %}
+    <div class="card-glass p-4">
+        <h2 class="mb-3">Mon profil</h2>
+
+        <p><strong>Email :</strong> {{ user.email }}</p>
+        <p><strong>Prénom :</strong> {{ user.prenom ?: '-' }}</p>
+        <p><strong>Nom :</strong> {{ user.nom ?: '-' }}</p>
+
+        <a href="{{ path('app_account_adresses') }}" class="btn btn-gradient mt-3">
+            Gérer mes adresses
+        </a>
+    </div>
+{% endblock %}
