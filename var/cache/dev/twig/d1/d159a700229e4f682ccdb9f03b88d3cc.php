@@ -35,7 +35,6 @@ class __TwigTemplate_e82eef4238e910d9fb867676797381da extends Template
             'title' => [$this, 'block_title'],
             'stylesheets' => [$this, 'block_stylesheets'],
             'javascripts' => [$this, 'block_javascripts'],
-            'importmap' => [$this, 'block_importmap'],
             'body' => [$this, 'block_body'],
         ];
     }
@@ -51,30 +50,140 @@ class __TwigTemplate_e82eef4238e910d9fb867676797381da extends Template
 
         // line 1
         yield "<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset=\"UTF-8\">
-        <title>";
+<html lang=\"fr\">
+<head>
+    <meta charset=\"UTF-8\">
+    <title>";
         // line 5
         yield from $this->unwrap()->yieldBlock('title', $context, $blocks);
         yield "</title>
-        <link rel=\"icon\" href=\"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>\">
-        ";
-        // line 7
+
+    <style>
+        /* --- STYLE LÉGER QUI N'AFFECTE PAS LES AUTRES BINÔMES --- */
+
+        body {
+            background: #0f0f17;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            margin: 0;
+        }
+
+        header {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(6px);
+            padding: 12px 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4fc3f7;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: #82eefd;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #4fc3f7;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        /* Card */
+        .card-glass {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Button */
+        .btn-gradient {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            background: linear-gradient(135deg, #4fc3f7, #00acc1);
+            color: #000;
+            transition: 0.2s;
+        }
+
+        .btn-gradient:hover {
+            opacity: 0.85;
+        }
+
+    </style>
+
+    ";
+        // line 91
         yield from $this->unwrap()->yieldBlock('stylesheets', $context, $blocks);
-        // line 9
-        yield "
-        ";
-        // line 10
+        // line 92
+        yield "    ";
         yield from $this->unwrap()->yieldBlock('javascripts', $context, $blocks);
-        // line 13
-        yield "    </head>
-    <body>
-        ";
-        // line 15
+        // line 93
+        yield "</head>
+
+<body>
+
+<header>
+    <nav>
+        <!-- Logo -->
+        <a class=\"brand\" href=\"#\">VAPE<span>SHOP</span></a>
+
+        <!-- Liens du binôme 5 uniquement -->
+        <div class=\"nav-links\">
+            <a href=\"";
+        // line 104
+        yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("commande_checkout");
+        yield "\">Checkout</a>
+            <a href=\"";
+        // line 105
+        yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("commande_historique");
+        yield "\">Mes commandes</a>
+            <a href=\"";
+        // line 106
+        yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_contact");
+        yield "\">Contact</a>
+        </div>
+    </nav>
+</header>
+
+<div class=\"container\">
+    ";
+        // line 112
         yield from $this->unwrap()->yieldBlock('body', $context, $blocks);
-        // line 16
-        yield "    </body>
+        // line 113
+        yield "</div>
+
+</body>
 </html>
 ";
         
@@ -99,7 +208,7 @@ class __TwigTemplate_e82eef4238e910d9fb867676797381da extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "title"));
 
-        yield "Welcome!";
+        yield "VapeShop";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
 
@@ -109,7 +218,7 @@ class __TwigTemplate_e82eef4238e910d9fb867676797381da extends Template
         yield from [];
     }
 
-    // line 7
+    // line 91
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -122,8 +231,6 @@ class __TwigTemplate_e82eef4238e910d9fb867676797381da extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "stylesheets"));
 
-        // line 8
-        yield "        ";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
 
@@ -133,7 +240,7 @@ class __TwigTemplate_e82eef4238e910d9fb867676797381da extends Template
         yield from [];
     }
 
-    // line 10
+    // line 92
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -146,11 +253,6 @@ class __TwigTemplate_e82eef4238e910d9fb867676797381da extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "javascripts"));
 
-        // line 11
-        yield "            ";
-        yield from $this->unwrap()->yieldBlock('importmap', $context, $blocks);
-        // line 12
-        yield "        ";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
 
@@ -160,30 +262,7 @@ class __TwigTemplate_e82eef4238e910d9fb867676797381da extends Template
         yield from [];
     }
 
-    // line 11
-    /**
-     * @return iterable<null|scalar|\Stringable>
-     */
-    public function block_importmap(array $context, array $blocks = []): iterable
-    {
-        $macros = $this->macros;
-        $__internal_5a27a8ba21ca79b61932376b2fa922d2 = $this->extensions["Symfony\\Bundle\\WebProfilerBundle\\Twig\\WebProfilerExtension"];
-        $__internal_5a27a8ba21ca79b61932376b2fa922d2->enter($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "importmap"));
-
-        $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
-        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "importmap"));
-
-        yield $this->env->getRuntime('Symfony\Bridge\Twig\Extension\ImportMapRuntime')->importmap("app");
-        
-        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
-
-        
-        $__internal_5a27a8ba21ca79b61932376b2fa922d2->leave($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof);
-
-        yield from [];
-    }
-
-    // line 15
+    // line 112
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -216,29 +295,136 @@ class __TwigTemplate_e82eef4238e910d9fb867676797381da extends Template
     /**
      * @codeCoverageIgnore
      */
+    public function isTraitable(): bool
+    {
+        return false;
+    }
+
+    /**
+     * @codeCoverageIgnore
+     */
     public function getDebugInfo(): array
     {
-        return array (  187 => 15,  164 => 11,  153 => 12,  150 => 11,  137 => 10,  126 => 8,  113 => 7,  90 => 5,  77 => 16,  75 => 15,  71 => 13,  69 => 10,  66 => 9,  64 => 7,  59 => 5,  53 => 1,);
+        return array (  266 => 112,  244 => 92,  222 => 91,  199 => 5,  184 => 113,  182 => 112,  173 => 106,  169 => 105,  165 => 104,  152 => 93,  149 => 92,  147 => 91,  58 => 5,  52 => 1,);
     }
 
     public function getSourceContext(): Source
     {
         return new Source("<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset=\"UTF-8\">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel=\"icon\" href=\"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>\">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang=\"fr\">
+<head>
+    <meta charset=\"UTF-8\">
+    <title>{% block title %}VapeShop{% endblock %}</title>
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+    <style>
+        /* --- STYLE LÉGER QUI N'AFFECTE PAS LES AUTRES BINÔMES --- */
+
+        body {
+            background: #0f0f17;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            margin: 0;
+        }
+
+        header {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(6px);
+            padding: 12px 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4fc3f7;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: #82eefd;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #4fc3f7;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        /* Card */
+        .card-glass {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Button */
+        .btn-gradient {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            background: linear-gradient(135deg, #4fc3f7, #00acc1);
+            color: #000;
+            transition: 0.2s;
+        }
+
+        .btn-gradient:hover {
+            opacity: 0.85;
+        }
+
+    </style>
+
+    {% block stylesheets %}{% endblock %}
+    {% block javascripts %}{% endblock %}
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <!-- Logo -->
+        <a class=\"brand\" href=\"#\">VAPE<span>SHOP</span></a>
+
+        <!-- Liens du binôme 5 uniquement -->
+        <div class=\"nav-links\">
+            <a href=\"{{ path('commande_checkout') }}\">Checkout</a>
+            <a href=\"{{ path('commande_historique') }}\">Mes commandes</a>
+            <a href=\"{{ path('app_contact') }}\">Contact</a>
+        </div>
+    </nav>
+</header>
+
+<div class=\"container\">
+    {% block body %}{% endblock %}
+</div>
+
+</body>
 </html>
 ", "base.html.twig", "C:\\xampp\\htdocs\\vape-shop\\templates\\base.html.twig");
     }

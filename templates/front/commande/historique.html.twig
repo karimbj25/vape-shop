@@ -8,8 +8,8 @@
 
         {% if commandes is empty %}
             <p class="text-muted">Vous n'avez pas encore passé de commande.</p>
-            <a href="{{ path('front_produit_index') }}" class="btn btn-gradient mt-2">
-                Découvrir la boutique
+            <a href="{{ path('commande_checkout') }}" class="btn btn-gradient mt-2">
+                Passer une commande
             </a>
         {% else %}
             <div class="table-responsive">

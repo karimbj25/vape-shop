@@ -16,7 +16,7 @@ if (!\class_exists(App_KernelDevDebugContainer::class, false)) {
 
 return new \ContainerHoJLSh8\App_KernelDevDebugContainer([
     'container.build_hash' => 'HoJLSh8',
-    'container.build_id' => '2c6ec818',
-    'container.build_time' => 1764892027,
+    'container.build_id' => 'a8993f2f',
+    'container.build_time' => 1764894742,
     'container.runtime_mode' => \in_array(\PHP_SAPI, ['cli', 'phpdbg', 'embed'], true) ? 'web=0' : 'web=1',
 ], __DIR__.\DIRECTORY_SEPARATOR.'ContainerHoJLSh8');

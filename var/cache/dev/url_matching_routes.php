@@ -14,6 +14,10 @@ return [
         '/_profiler/phpinfo' => [[['_route' => '_profiler_phpinfo', '_controller' => 'web_profiler.controller.profiler::phpinfoAction'], null, null, null, false, false, null]],
         '/_profiler/xdebug' => [[['_route' => '_profiler_xdebug', '_controller' => 'web_profiler.controller.profiler::xdebugAction'], null, null, null, false, false, null]],
         '/_profiler/open' => [[['_route' => '_profiler_open_file', '_controller' => 'web_profiler.controller.profiler::openAction'], null, null, null, false, false, null]],
+        '/admin/commande' => [[['_route' => 'admin_commande_index', '_controller' => 'App\\Controller\\Admin\\CommandeController::index'], null, null, null, true, false, null]],
+        '/commande/checkout' => [[['_route' => 'commande_checkout', '_controller' => 'App\\Controller\\Front\\CommandeController::checkout'], null, null, null, false, false, null]],
+        '/commande/historique' => [[['_route' => 'commande_historique', '_controller' => 'App\\Controller\\Front\\CommandeController::historique'], null, null, null, false, false, null]],
+        '/contact' => [[['_route' => 'app_contact', '_controller' => 'App\\Controller\\Front\\ContactController::contact'], null, null, null, false, false, null]],
     ],
     [ // $regexpList
         0 => '{^(?'
@@ -35,6 +39,7 @@ return [
                         .')'
                     .')'
                 .')'
+                .'|/admin/commande/([^/]++)/statut(*:233)'
             .')/?$}sDu',
     ],
     [ // $dynamicRoutes
@@ -45,8 +50,9 @@ return [
         148 => [[['_route' => '_profiler_router', '_controller' => 'web_profiler.controller.router::panelAction'], ['token'], null, null, false, false, null]],
         168 => [[['_route' => '_profiler_exception', '_controller' => 'web_profiler.controller.exception_panel::body'], ['token'], null, null, false, false, null]],
         181 => [[['_route' => '_profiler_exception_css', '_controller' => 'web_profiler.controller.exception_panel::stylesheet'], ['token'], null, null, false, false, null]],
-        191 => [
-            [['_route' => '_profiler', '_controller' => 'web_profiler.controller.profiler::panelAction'], ['token'], null, null, false, true, null],
+        191 => [[['_route' => '_profiler', '_controller' => 'web_profiler.controller.profiler::panelAction'], ['token'], null, null, false, true, null]],
+        233 => [
+            [['_route' => 'admin_commande_statut', '_controller' => 'App\\Controller\\Admin\\CommandeController::changeStatut'], ['id'], ['POST' => 0], null, false, false, null],
             [null, null, null, null, false, false, 0],
         ],
     ],
