@@ -1,17 +1,116 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}VapeShop{% endblock %}</title>
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+    <style>
+        /* --- STYLE LÉGER QUI N'AFFECTE PAS LES AUTRES BINÔMES --- */
+
+        body {
+            background: #0f0f17;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            margin: 0;
+        }
+
+        header {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(6px);
+            padding: 12px 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4fc3f7;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: #82eefd;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #4fc3f7;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        /* Card */
+        .card-glass {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Button */
+        .btn-gradient {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            background: linear-gradient(135deg, #4fc3f7, #00acc1);
+            color: #000;
+            transition: 0.2s;
+        }
+
+        .btn-gradient:hover {
+            opacity: 0.85;
+        }
+
+    </style>
+
+    {% block stylesheets %}{% endblock %}
+    {% block javascripts %}{% endblock %}
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <!-- Logo -->
+        <a class="brand" href="#">VAPE<span>SHOP</span></a>
+
+        <!-- Liens du binôme 5 uniquement -->
+        <div class="nav-links">
+            <a href="{{ path('commande_checkout') }}">Checkout</a>
+            <a href="{{ path('commande_historique') }}">Mes commandes</a>
+            <a href="{{ path('app_contact') }}">Contact</a>
+        </div>
+    </nav>
+</header>
+
+<div class="container">
+    {% block body %}{% endblock %}
+</div>
+
+</body>
 </html>

@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact | VapeShop{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card-glass p-4">
+                <h2 class="mb-3">Nous contacter</h2>
+                <p class="text-muted">Une question sur un produit, une commande ou le site ? Envoyez-nous un message.</p>
+
+                {{ form_start(contactForm) }}
+                <div class="mb-3">
+                    {{ form_label(contactForm.nom) }}
+                    {{ form_widget(contactForm.nom, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(contactForm.nom) }}
+                </div>
+                <div class="mb-3">
+                    {{ form_label(contactForm.email) }}
+                    {{ form_widget(contactForm.email, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(contactForm.email) }}
+                </div>
+                <div class="mb-3">
+                    {{ form_label(contactForm.sujet) }}
+                    {{ form_widget(contactForm.sujet, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(contactForm.sujet) }}
+                </div>
+                <div class="mb-3">
+                    {{ form_label(contactForm.message) }}
+                    {{ form_widget(contactForm.message, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(contactForm.message) }}
+                </div>
+
+                <button class="btn btn-gradient w-100 mt-2">
+                    Envoyer le message
+                </button>
+                {{ form_end(contactForm) }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

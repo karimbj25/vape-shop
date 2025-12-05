@@ -240,6 +240,6 @@ class __TwigTemplate_e82eef4238e910d9fb867676797381da extends Template
         {% block body %}{% endblock %}
     </body>
 </html>
-", "base.html.twig", "C:\\Users\\KARIM-PC\\Desktop\\projet sym\\vape-shop\\templates\\base.html.twig");
+", "base.html.twig", "C:\\xampp\\htdocs\\vape-shop\\templates\\base.html.twig");
     }
 }
