@@ -472,6 +472,6 @@ class __TwigTemplate_ce739245d517be64aaadd1f2cc8f5ff8 extends Template
         </div>
     {% endfor %}
 {% endblock %}
-", "@Debug/Profiler/dump.html.twig", "C:\\Users\\KARIM-PC\\Desktop\\projet sym\\vape-shop\\vendor\\symfony\\debug-bundle\\Resources\\views\\Profiler\\dump.html.twig");
+", "@Debug/Profiler/dump.html.twig", "C:\\xampp\\htdocs\\vape-shop\\vendor\\symfony\\debug-bundle\\Resources\\views\\Profiler\\dump.html.twig");
     }
 }

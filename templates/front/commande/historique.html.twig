@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes commandes | VapeShop{% endblock %}
+
+{% block body %}
+    <div class="card-glass p-4">
+        <h2 class="mb-3">Historique des commandes</h2>
+
+        {% if commandes is empty %}
+            <p class="text-muted">Vous n'avez pas encore passé de commande.</p>
+            <a href="{{ path('commande_checkout') }}" class="btn btn-gradient mt-2">
+                Passer une commande
+            </a>
+        {% else %}
+            <div class="table-responsive">
+                <table class="table table-dark table-striped align-middle mb-0">
+                    <thead>
+                    <tr>
+                        <th>Référence</th>
+                        <th>Date</th>
+                        <th>Nom</th>
+                        <th>Montant</th>
+                        <th>Statut</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for commande in commandes %}
+                        <tr>
+                            <td>{{ commande.reference }}</td>
+                            <td>{{ commande.createdAt|date('d/m/Y H:i') }}</td>
+                            <td>{{ commande.clientNom }}</td>
+                            <td>{{ commande.total|number_format(2, ',', ' ') }} €</td>
+                            <td>
+                            <span class="badge
+                                {% if commande.statut == constant('App\\\\Entity\\\\Commande::STATUT_EN_ATTENTE') %} bg-secondary
+                                {% elseif commande.statut == constant('App\\\\Entity\\\\Commande::STATUT_EN_PREPARATION') %} bg-warning
+                                {% elseif commande.statut == constant('App\\\\Entity\\\\Commande::STATUT_EXPEDIEE') %} bg-info
+                                {% elseif commande.statut == constant('App\\\\Entity\\\\Commande::STATUT_LIVREE') %} bg-success
+                                {% elseif commande.statut == constant('App\\\\Entity\\\\Commande::STATUT_ANNULEE') %} bg-danger
+                                {% endif %}
+                            ">
+                                {{ commande.statutLabel }}
+                            </span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

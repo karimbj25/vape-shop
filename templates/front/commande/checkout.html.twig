@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Validation de la commande | VapeShop{% endblock %}
+
+{% block body %}
+    <div class="row">
+        <div class="col-lg-7 mb-3">
+            <div class="card-glass p-4">
+                <h2 class="mb-3">Informations de livraison</h2>
+
+                {{ form_start(checkoutForm) }}
+                <div class="mb-3">
+                    {{ form_label(checkoutForm.clientNom) }}
+                    {{ form_widget(checkoutForm.clientNom, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(checkoutForm.clientNom) }}
+                </div>
+                <div class="mb-3">
+                    {{ form_label(checkoutForm.clientEmail) }}
+                    {{ form_widget(checkoutForm.clientEmail, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(checkoutForm.clientEmail) }}
+                </div>
+                <div class="mb-3">
+                    {{ form_label(checkoutForm.clientTelephone) }}
+                    {{ form_widget(checkoutForm.clientTelephone, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(checkoutForm.clientTelephone) }}
+                </div>
+                <div class="mb-3">
+                    {{ form_label(checkoutForm.adresseLivraison) }}
+                    {{ form_widget(checkoutForm.adresseLivraison, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(checkoutForm.adresseLivraison) }}
+                </div>
+
+                <button class="btn btn-gradient w-100 mt-2">
+                    Confirmer la commande
+                </button>
+                {{ form_end(checkoutForm) }}
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card-glass p-4">
+                <h3 class="mb-3">Récapitulatif du panier</h3>
+
+                {% if panier %}
+                    <ul class="list-group mb-3">
+                        {% for ligne in panier.lignes %}
+                            <li class="list-group-item bg-transparent text-light d-flex justify-content-between">
+                                <span>{{ ligne.produit.nom }} × {{ ligne.quantite }}</span>
+                                <span>{{ ligne.totalLigne|number_format(2, ',', ' ') }} €</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    <div class="d-flex justify-content-between">
+                        <span class="fw-semibold">Total :</span>
+                        <span class="fw-bold text-info">
+                        {{ panier.total|number_format(2, ',', ' ') }} €
+                    </span>
+                    </div>
+                {% else %}
+                    <p class="text-muted">Panier introuvable.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
