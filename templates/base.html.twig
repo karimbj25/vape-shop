@@ -1,17 +1,201 @@
+{# templates/base.html.twig - version Binôme 3 (Marque + Stock) #}
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}VapeShop Admin{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+    {# Styles globaux minimalistes mais jolis #}
+    <style>
+        :root {
+            --bg-dark: #020617;
+            --bg-card: rgba(15,23,42,0.96);
+            --border-soft: rgba(148,163,184,0.4);
+            --accent: #38bdf8;
+            --accent-2: #6366f1;
+            --text-main: #e5e7eb;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background:
+                    radial-gradient(circle at top, #1f2937 0, #020617 55%);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(18px);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 32px;
+            border-bottom: 1px solid rgba(148,163,184,0.3);
+            background: linear-gradient(
+                    90deg,
+                    rgba(15,23,42,0.98),
+                    rgba(15,23,42,0.92)
+            );
+            box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            border-color: rgba(148,163,184,0.6);
+            background: rgba(15,23,42,0.9);
+            color: var(--accent);
+        }
+
+        .nav-links .pill-important {
+            border-color: rgba(56,189,248,0.6);
+            background: radial-gradient(circle at top left, rgba(56,189,248,0.2), transparent);
+        }
+
+        main.app-container {
+            max-width: 1200px;
+            margin: 32px auto 40px;
+            padding: 0 16px 40px;
+        }
+
+        .card-glass {
+            background: var(--bg-card);
+            border-radius: 18px;
+            border: 1px solid var(--border-soft);
+            box-shadow:
+                    0 24px 60px rgba(15,23,42,0.9),
+                    0 0 0 1px rgba(15,23,42,0.9);
+        }
+
+        .btn-gradient {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0.55rem 1.1rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+            box-shadow: 0 12px 30px rgba(37,99,235,0.55);
+        }
+
+        .btn-gradient:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+            box-shadow: 0 16px 38px rgba(37,99,235,0.8);
+        }
+
+        footer {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            padding: 16px;
+            border-top: 1px solid rgba(148,163,184,0.25);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding-inline: 16px;
+            }
+            .nav-links {
+                gap: 0.4rem;
+                font-size: 0.85rem;
+            }
+            .nav-links a {
+                padding-inline: 8px;
+            }
+            main.app-container {
+                margin-top: 24px;
+            }
+        }
+    </style>
+
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        {# Logo – pour binôme 3 : on reste simple, pas de dépendance login/register #}
+        <a class="brand" href="#">
+            VAPE<span>SHOP</span>
+        </a>
+
+        <ul class="nav-links">
+            {# Liens propres au Binôme 3 uniquement #}
+            <li><a href="{{ path('admin_marque_index') }}" class="pill-important">Marques</a></li>
+            <li><a href="{{ path('admin_stock_index') }}">Stock</a></li>
+
+            {# Pas de app_login / app_register ici, pour éviter les erreurs si Binôme 1 n'est pas mergé #}
+        </ul>
+    </nav>
+</header>
+
+<main class="app-container">
+    {% for label, messages in app.flashes %}
+        <div class="alert alert-{{ label }}">
+            {% for message in messages %}
+                {{ message }}
+            {% endfor %}
+        </div>
+    {% endfor %}
+
+    {% block body %}{% endblock %}
+</main>
+
+<footer>
+    &copy; {{ "now"|date("Y") }} VapeShop – Admin Marque & Stock (Binôme 3)
+</footer>
+
+{% block javascripts %}
+    {% block importmap %}{{ importmap('app') }}{% endblock %}
+{% endblock %}
+</body>
 </html>

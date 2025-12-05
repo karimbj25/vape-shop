@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }} | Marques{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card-glass p-4">
+                <h2 class="mb-3">{{ title }}</h2>
+
+                {{ form_start(marqueForm) }}
+                <div class="mb-3">
+                    {{ form_label(marqueForm.nom) }}
+                    {{ form_widget(marqueForm.nom, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(marqueForm.nom) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(marqueForm.paysOrigine) }}
+                    {{ form_widget(marqueForm.paysOrigine, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(marqueForm.paysOrigine) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(marqueForm.siteWeb) }}
+                    {{ form_widget(marqueForm.siteWeb, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(marqueForm.siteWeb) }}
+                </div>
+
+                <div class="form-check mb-3">
+                    {{ form_widget(marqueForm.active, {'attr': {'class': 'form-check-input'}}) }}
+                    {{ form_label(marqueForm.active, null, {'label_attr': {'class': 'form-check-label'}}) }}
+                    {{ form_errors(marqueForm.active) }}
+                </div>
+
+                <button class="btn btn-gradient w-100 mt-2">
+                    Enregistrer
+                </button>
+                {{ form_end(marqueForm) }}
+
+                <a href="{{ path('admin_marque_index') }}" class="btn btn-outline-light w-100 mt-3">
+                    ⬅ Retour à la liste
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
